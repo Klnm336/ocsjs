@@ -205,6 +205,10 @@ const state = {
 			'zhs-hike-answer-training': (index: number) => {
 				$qsa('.base-question-component')[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			},
+			'icve-ai': (index: number) => {
+				const cards = Array.from(document.querySelectorAll<HTMLElement>('.list-box span'));
+				cards.find((card) => card.textContent?.trim() === String(index + 1))?.click();
+			},
 			icve: (index: number) => {
 				$qsa(`.sheet_nums [id*="sheetSeq"]`)[index]?.click();
 			},
